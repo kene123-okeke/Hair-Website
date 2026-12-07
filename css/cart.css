@@ -53,6 +53,9 @@ body{
         background-attachment: fixed;
         height: 100%;
         margin: 0;
+        display:flex;
+        flex-direction: column;
+        position: relative;
         
 }
 .navbar {
@@ -194,9 +197,9 @@ body{
 }
 
 .container-items{
-        display: grid;
-        grid-template-columns: repeat(10, 1fr);
-        grid-gap: 15px;
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
         overflow-x: auto;
 }
 
@@ -286,6 +289,7 @@ body{
         background-color: var(--tint);
         padding: 10px 15px;
         border-radius: 10px;
+        margin-bottom: 10px;
 }
 
 .cart-items .starter{
@@ -326,6 +330,9 @@ body{
         text-transform: capitalize;
 }
 
+.ads{
+        margin-bottom: 15vh;
+}
 .ads h3{
         font-size: 1.4rem;
         margin-bottom: 10px;
@@ -337,11 +344,11 @@ body{
         display: flex;
         flex-direction: column;
         gap: 15px;
-        position: fixed;
+        position: sticky;
         bottom: 0;
         right: 0;
         left: 0;
-        padding: 20px 15px;
+        padding: 15px 10px;
         background-color: var(--tint);
 }
 
