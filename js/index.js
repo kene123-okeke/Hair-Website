@@ -1,3 +1,14 @@
+const layoutStyle = document.getElementById("layout-style");
+const desktopQuery = window.matchMedia("(min-width:500px)");
+
+function applyLayoutStylesheet(e){
+  if (!layoutStyle) return;
+  layoutStyle.href = e.matches ? "../css/index_desktop.css" : "../css/index.css";
+}
+
+applyLayoutStylesheet(desktopQuery);
+desktopQuery.addEventListener("change", applyLayoutStylesheet);
+
 function menuToggle() {
   document.getElementById("navlinks").classList.toggle("open");
   document.getElementById("overlay").classList.toggle("panel");
