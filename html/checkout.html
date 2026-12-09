@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+ <script>
+         (function() {
+                 try {
+                         const saved = localStorage.getItem('theme');
+                         const dark = saved === 'dark' ||
+                                 (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
+                         if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+                 } catch (e) {}
+         })();
+ </script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Kin & Tee's Gallery</title>
+ <link rel="stylesheet" href="../css/cart.css">
+ </head>
+
+<body>
+      <div class="navbar">
+        <button type="button" onclick="menuToggle()" class="menu" id="menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <h2><span>Kin & Tee's</span> Gallery</h2>
+        <div class="nav-links" id="navlinks">
+            <a href="index.html">Home</a>
+            <a href="hair.html">Hair</a>
+            <a href="cosmetics.html">Cosmetics</a>
+            <a href="accessories.html">Accessories</a>
+            <a href="articles.html">Articles</a>
+            <a href="#">Wishlist</a>
+            <input type="text" placeholder="Search...">
+            <button id="theme-toggle" aria-label="Toggle dark mode">&#9728;</button>
+
+        </div>
+        <a href="cart.html" class="cart">Cart</a>
+
+        
+    </div>
+    
+      <div class="overlay panel" id="overlay" onclick="menuToggle()"></div>
+    <script src="../js/index.js"></script>
+</body>
+
+</html>
