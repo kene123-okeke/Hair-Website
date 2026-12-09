@@ -1,5 +1,5 @@
 const layoutStyle = document.getElementById("layout-style");
-const desktopQuery = window.matchMedia("(min-width:400px)");
+const desktopQuery = window.matchMedia("(min-width:500px)");
 
 function applyLayoutStylesheet(e){
   if (!layoutStyle) return;
