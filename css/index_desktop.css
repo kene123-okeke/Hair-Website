@@ -39,6 +39,16 @@ body{
         color: var(--accent);
 }
 
+.nav-links {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        background: transparent;
+        width: auto;
+        height: auto;
+        padding: 0;
+}
+
 .nav-links .links{
         display: flex;
         flex-direction: row;

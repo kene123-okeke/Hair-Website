@@ -4,6 +4,12 @@ const desktopQuery = window.matchMedia("(min-width:500px)");
 function applyLayoutStylesheet(e){
   if (!layoutStyle) return;
   layoutStyle.href = e.matches ? "../css/index_desktop.css" : "../css/index.css";
+
+  if (e.matches) {
+    // Desktop layout adjustments
+    document.getElementById("navlinks").classList.remove("open");
+    document.getElementById("overlay").classList.remove("panel");
+  }
 }
 
 applyLayoutStylesheet(desktopQuery);
@@ -48,4 +54,20 @@ if (toggleBtn) {
 function filterOpenToggle() {
   const filterToggle = document.querySelector(".filter-keys");
   filterToggle.classList.toggle("openfilter");
+}
+
+const searchInput = document.querySelector('.navlinks input[type="text"]');
+
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    const cards = document.querySelectorAll(".container-item .item, .item-container .items");
+
+    cards.forEach(card => {
+      const title = card.querySelector("h4").textContent.toLowerCase() || "";
+      const brand = card.querySelector("strong").textContent.toLowerCase() || "";
+      const matches = title.includes(query) || brand.includes(query);
+      card.style.display = matches ? "" : "none";
+    });
+  });
 }
