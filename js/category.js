@@ -1,23 +1,99 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import {
-        getFirestore,
-        collection,
-        getDocs,
-        query,
-        where
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  where
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
-        apiKey: "YOUR_API_KEY",
-        authDomain: "YOUR_PROJECT.firebaseapp.com",
-        projectId: "YOUR_PROJECT_ID",
-        storageBucket: "YOUR_PROJECT.appspot.com",
-        messagingSenderId: "YOUR_SENDER_ID",
-        appId: "YOUR_APP_ID"
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+const USE_MOCK_DATA = true; // Set to false once Firebase is connected
+const CART_STORAGE_KEY = "kinAndTeesCart";
+
+const MOCK_PRODUCTS = [
+  {
+    id: "mock-hair-1",
+    page: "hair",
+    category: "Hair Extensions",
+    brand: "X-pression",
+    title: "X-pression Ultra Braid",
+    price: 4500,
+    image: "../images/hair.avif",
+    description: "Lightweight braiding hair for box braids, twists, and protective styles.",
+    colors: [
+      { name: "Black", swatch: "#111111" },
+      { name: "Brown", swatch: "#6b3e26" },
+      { name: "Red", swatch: "#b91c1c" }
+    ]
+  },
+  {
+    id: "mock-hair-2",
+    page: "hair",
+    category: "Wigs",
+    brand: "Darling",
+    title: "Darling Soft Wave Wig",
+    price: 26500,
+    image: "../images/hair.avif",
+    description: "Natural-looking wave texture with an adjustable inner cap.",
+    colors: [
+      { name: "Black", swatch: "#111111" },
+      { name: "Auburn", swatch: "#7c2d12" }
+    ]
+  },
+  {
+    id: "mock-hair-3",
+    page: "hair",
+    category: "Weave-ons",
+    brand: "Lush",
+    title: "Lush Silky Straight Bundle",
+    price: 11500,
+    image: "../images/hair.avif",
+    description: "Smooth, tangle-free weave-on for sleek everyday looks.",
+    colors: [
+      { name: "Off Black", swatch: "#1f1f1f" },
+      { name: "Chestnut", swatch: "#8b4513" }
+    ]
+  },
+  {
+    id: "mock-cosmetics-1",
+    page: "cosmetics",
+    category: "Foundations",
+    brand: "Aviv",
+    title: "Aviv Velvet Matte Foundation",
+    price: 7800,
+    image: "../images/cosmetics.avif",
+    description: "Buildable medium-to-full coverage with a soft natural finish.",
+    colors: [
+      { name: "Caramel", swatch: "#a4633a" },
+      { name: "Rich Cocoa", swatch: "#5c341d" }
+    ]
+  },
+  {
+    id: "mock-articles-1",
+    page: "articles",
+    category: "Dryers",
+    brand: "Attachment",
+    title: "Salon Bonnet Hair Dryer",
+    price: 19500,
+    image: "../images/accessories.avif",
+    description: "Even heat distribution for setting styles and deep conditioning.",
+    colors: [
+      { name: "Black", swatch: "#111111" }
+    ]
+  }
+];
 
 const detailCard = document.getElementById("detailcard");
 const itemContainer = document.querySelector(".container-items");
@@ -28,183 +104,246 @@ const colorsContainer = detailCard?.querySelector(".detail-color .colors");
 const priceTotalEl = document.getElementById("priceTotal");
 const quantityInput = document.getElementById("quantity");
 const searchInput = document.querySelector('.nav-links input[type="text"]');
+const addToCartBtn = detailCard?.querySelector(".cartbtn");
 
 let pageProducts = [];
+let activeProduct = null;
 let activeUnitPrice = 0;
 let selectedCategory = "all";
 const selectedBrands = new Set();
 
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  if (typeof window.updateCartBadge === "function") {
+    window.updateCartBadge();
+  }
+}
+
 function closePanel() {
-        if (detailCard) detailCard.style.display = "none";
+  if (detailCard) detailCard.style.display = "none";
 }
 
 function openPanel() {
-        if (detailCard) detailCard.style.display = "block";
+  if (detailCard) detailCard.style.display = "block";
 }
 
 window.closePanel = closePanel;
 window.openPanel = openPanel;
 
 window.changeQuantity = function (amount) {
-        if (!quantityInput || !priceTotalEl) return;
-        const currentQty = Number.isNaN(quantityInput.valueAsNumber)
-        ? 1
-        : quantityInput.valueAsNumber;
-        const nextQty = Math.max(1, currentQty + amount);
-        quantityInput.value = nextQty;
+  if (!quantityInput || !priceTotalEl) return;
+  const currentQty = Number.isNaN(quantityInput.valueAsNumber)
+    ? 1
+    : quantityInput.valueAsNumber;
+  const nextQty = Math.max(1, currentQty + amount);
+  quantityInput.value = nextQty;
   priceTotalEl.textContent = "₦" + (activeUnitPrice * nextQty).toLocaleString();
 };
 
 function renderProducts(list) {
-        if (!itemContainer) return;
+  if (!itemContainer) return;
 
-        if (!list.length) {
-        itemContainer.innerHTML = `<p>No matching items found.</p>`;
-        return;
-        }
+  if (!list.length) {
+    itemContainer.innerHTML = `<p>No matching items found.</p>`;
+    return;
+  }
 
-        itemContainer.innerHTML = list
-        .map(
-        (item) => `
-        <div
+  itemContainer.innerHTML = list
+    .map(
+      (item) => `
+      <div
         class="items"
         data-id="${item.id}"
         data-category="${(item.category || "").trim()}"
         data-brand="${(item.brand || "").trim()}"
-        >
+      >
         <span class="images">
-                <img src="${item.image}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <img src="${item.image}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;display:block;">
         </span>
         <span class="details">
-                <h4>${item.title}</h4>
-                <strong>${item.brand || ""}</strong>
+          <h4>${item.title}</h4>
+          <strong>${item.brand || ""}</strong>
         </span>
-        </div>
-        `
-        )
-        .join("");
+      </div>
+    `
+    )
+    .join("");
 }
 
 function applyStoreFilters() {
-        const searchTerm = (searchInput?.value || "").trim().toLowerCase();
+  const searchTerm = (searchInput?.value || "").trim().toLowerCase();
 
-        const filtered = pageProducts.filter((item) => {
-        const itemCategory = (item.category || "").trim().toLowerCase();
-        const itemBrand = (item.brand || "").trim().toLowerCase();
-        const itemTitle = (item.title || "").trim().toLowerCase();
+  const filtered = pageProducts.filter((item) => {
+    const itemCategory = (item.category || "").trim().toLowerCase();
+    const itemBrand = (item.brand || "").trim().toLowerCase();
+    const itemTitle = (item.title || "").trim().toLowerCase();
 
-        const matchesCategory =
-        selectedCategory === "all" || itemCategory === selectedCategory;
+    const matchesCategory =
+      selectedCategory === "all" || itemCategory === selectedCategory;
 
-        const matchesBrand =
-        selectedBrands.size === 0 || selectedBrands.has(itemBrand);
+    const matchesBrand =
+      selectedBrands.size === 0 || selectedBrands.has(itemBrand);
 
-        const matchesSearch =
-        !searchTerm ||
-        itemTitle.includes(searchTerm) ||
-        itemBrand.includes(searchTerm) ||
-        itemCategory.includes(searchTerm);
+    const matchesSearch =
+      !searchTerm ||
+      itemTitle.includes(searchTerm) ||
+      itemBrand.includes(searchTerm) ||
+      itemCategory.includes(searchTerm);
 
-        return matchesCategory && matchesBrand && matchesSearch;
-        });
+    return matchesCategory && matchesBrand && matchesSearch;
+  });
 
-        renderProducts(filtered);
+  renderProducts(filtered);
 }
 
 window.applyStoreFilters = applyStoreFilters;
 
 async function loadProducts(pageName) {
-        if (!itemContainer) return;
-        itemContainer.innerHTML = `<p>Loading products...</p>`;
+  if (!itemContainer) return;
+  itemContainer.innerHTML = `<p>Loading products...</p>`;
 
-        try {
-        const q = query(collection(db, "products"), where("page", "==", pageName));
-        const snap = await getDocs(q);
+  if (USE_MOCK_DATA) {
+    pageProducts = MOCK_PRODUCTS.filter(
+      (item) => (item.page || "hair").toLowerCase() === pageName.toLowerCase()
+    );
+    applyStoreFilters();
+    return;
+  }
 
-        pageProducts = snap.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data()
-        }));
+  try {
+    const q = query(collection(db, "products"), where("page", "==", pageName));
+    const snap = await getDocs(q);
 
-        applyStoreFilters();
-        } catch (err) {
-        console.error("Failed to load products from Firebase:", err);
-        itemContainer.innerHTML = `<p>Unable to load products right now.</p>`;
-        }
+    pageProducts = snap.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    applyStoreFilters();
+  } catch (err) {
+    console.error("Failed to load products from Firebase:", err);
+    itemContainer.innerHTML = `<p>Unable to load products right now.</p>`;
+  }
 }
 
 // Category filter buttons
 const categoryBtns = document.querySelectorAll(".categories .types");
 categoryBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-        categoryBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+  btn.addEventListener("click", () => {
+    categoryBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
 
-        selectedCategory = btn.textContent.trim().toLowerCase();
-        applyStoreFilters();
-        });
+    selectedCategory = btn.textContent.trim().toLowerCase();
+    applyStoreFilters();
+  });
 });
 
 // Brand filter buttons inside .filter-keys
 const brandBtns = document.querySelectorAll(".filter-keys .keys button");
 brandBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-        btn.classList.toggle("active");
-        const brand = btn.textContent.trim().toLowerCase();
+  btn.addEventListener("click", () => {
+    btn.classList.toggle("active");
+    const brand = btn.textContent.trim().toLowerCase();
 
-        if (selectedBrands.has(brand)) {
-        selectedBrands.delete(brand);
-        } else {
-        selectedBrands.add(brand);
-        }
+    if (selectedBrands.has(brand)) {
+      selectedBrands.delete(brand);
+    } else {
+      selectedBrands.add(brand);
+    }
 
-        applyStoreFilters();
-        });
+    applyStoreFilters();
+  });
 });
 
 // Open and populate #detailcard when a product card is clicked
 itemContainer?.addEventListener("click", (e) => {
-        const card = e.target.closest(".items");
-        if (!card) return;
+  const card = e.target.closest(".items");
+  if (!card) return;
 
-        const product = pageProducts.find((p) => p.id === card.dataset.id);
-        if (!product) return;
+  const product = pageProducts.find((p) => p.id === card.dataset.id);
+  if (!product) return;
 
-        activeUnitPrice = Number(product.price) || 0;
-        if (detailImg) {
-        detailImg.src = product.image;
-        detailImg.alt = product.title;
-        }
-        if (detailTitle) detailTitle.textContent = product.title;
-        if (detailDesc) detailDesc.textContent = product.description || "";
-        if (quantityInput) quantityInput.value = 1;
-        if (priceTotalEl) priceTotalEl.textContent = "₦" + activeUnitPrice.toLocaleString();
+  activeProduct = product;
+  activeUnitPrice = Number(product.price) || 0;
+  if (detailImg) {
+    detailImg.src = product.image;
+    detailImg.alt = product.title;
+  }
+  if (detailTitle) detailTitle.textContent = product.title;
+  if (detailDesc) detailDesc.textContent = product.description || "";
+  if (quantityInput) quantityInput.value = 1;
+  if (priceTotalEl) priceTotalEl.textContent = "₦" + activeUnitPrice.toLocaleString();
 
-        if (colorsContainer) {
-        const colors = Array.isArray(product.colors) ? product.colors : [];
-        colorsContainer.innerHTML = colors
-        .map(
-                (c, idx) => `
-                <button type="button" class="swatch-btn ${idx === 0 ? "active" : ""}" data-color="${c.name}">
-                <span class="color-box" aria-hidden="true" style="background:${c.swatch}"></span>
-                <span>${c.name}</span>
-                </button>
-        `
-        )
-        .join("");
-        }
+  if (colorsContainer) {
+    const colors = Array.isArray(product.colors) ? product.colors : [];
+    colorsContainer.innerHTML = colors
+      .map(
+        (c, idx) => `
+        <button type="button" class="swatch-btn ${idx === 0 ? "active" : ""}" data-color="${c.name}">
+          <span class="color-box" aria-hidden="true" style="background:${c.swatch}"></span>
+          <span>${c.name}</span>
+        </button>
+      `
+      )
+      .join("");
+  }
 
-        openPanel();
-        });
+  openPanel();
+});
 
 // Highlight chosen color swatch inside #detailcard
 colorsContainer?.addEventListener("click", (e) => {
-        const btn = e.target.closest(".swatch-btn");
-        if (!btn) return;
+  const btn = e.target.closest(".swatch-btn");
+  if (!btn) return;
 
-        colorsContainer.querySelectorAll(".swatch-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        });
+  colorsContainer.querySelectorAll(".swatch-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+});
+
+// Add selected product to localStorage cart
+addToCartBtn?.addEventListener("click", () => {
+  if (!activeProduct) return;
+
+  const selectedSwatch = colorsContainer?.querySelector(".swatch-btn.active");
+  const chosenColor = selectedSwatch ? selectedSwatch.dataset.color : null;
+  const qty = Math.max(1, Number(quantityInput?.value) || 1);
+
+  const cart = getCart();
+  const existingIndex = cart.findIndex(
+    (entry) => entry.id === activeProduct.id && entry.color === chosenColor
+  );
+
+  if (existingIndex > -1) {
+    cart[existingIndex].quantity += qty;
+  } else {
+    cart.push({
+      id: activeProduct.id,
+      title: activeProduct.title,
+      brand: activeProduct.brand || "",
+      price: Number(activeProduct.price) || 0,
+      image: activeProduct.image,
+      color: chosenColor,
+      quantity: qty
+    });
+  }
+
+  saveCart(cart);
+
+  const originalLabel = addToCartBtn.textContent;
+  addToCartBtn.textContent = "Added ✓";
+  setTimeout(() => {
+    addToCartBtn.textContent = originalLabel;
+    closePanel();
+  }, 500);
+});
 
 const currentPage = document.body.dataset.page || "hair";
 loadProducts(currentPage);
