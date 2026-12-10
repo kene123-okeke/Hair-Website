@@ -552,9 +552,11 @@ body{
 footer{
         background-color: var(--heading);
         margin-top: 20dvh;
-        padding: 3vh 5vw;
-        position: static;
+        padding: 2vh 5vw;
+        position: fixed;
         bottom: 0;
+        left: 0;
+        right: 0;
 }
 
 footer h3{

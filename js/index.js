@@ -60,6 +60,11 @@ const searchInput = document.querySelector('.navlinks input[type="text"]');
 
 if (searchInput) {
   searchInput.addEventListener('input', (e) => {
+    if (typeof window.applyStoreFilters === "function") {
+      window.applyStoreFilters();
+      return; // Exit if the function is defined and called
+    }
+    
     const query = e.target.value.toLowerCase();
     const cards = document.querySelectorAll(".container-item .item, .item-container .items");
 

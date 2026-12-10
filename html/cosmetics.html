@@ -25,29 +25,29 @@
             </button>
             
             <h2><span>Kin & Tee's</span> Gallery</h2>
-           <div class="nav-links" id="navlinks">
-    <div class="links">
-        <a href="index.html">Home</a>
-        <a href="hair.html">Hair</a>
-        <a href="cosmetics.html">Cosmetics</a>
-        <a href="accessories.html">Accessories</a>
-        <a href="articles.html">Articles</a>
-        <a href="#">Wishlist</a>
-        <input type="text" placeholder="Search...">
-        <button id="theme-toggle" aria-label="Toggle dark mode">&#9728;</button>
-    </div>
-    
-    <div class="bottom-writeup">
-        <h4>
-            <span>
-                Kin & Tee's
-            </span> Gallery
-        </h4>
-        <p>
-            Quality First...
-        </p>
-    </div>
-</div>
+            <div class="nav-links" id="navlinks">
+            <div class="links">
+                <a href="index.html">Home</a>
+            <a href="hair.html">Hair</a>
+            <a href="cosmetics.html">Cosmetics</a>
+            <a href="accessories.html">Accessories</a>
+            <a href="articles.html">Articles</a>
+            <a href="#">Wishlist</a>
+            <input type="text" placeholder="Search...">
+            <button id="theme-toggle" aria-label="Toggle dark mode">&#9728;</button>
+            </div>
+            
+            <div class="bottom-writeup">
+                <h4>
+                    <span>
+                        Kin & Tee's
+                    </span> Gallery
+                </h4>
+                <p>
+                    Quality First...
+                </p>
+            </div>
+        </div>
             <a href="cart.html" class="cart">Cart</a>
         </div>
             
@@ -59,10 +59,9 @@
                 
                 <div class="categories">
                     <button type="button" class="types active">All</button>
-                    <button type="button" class="types">Foundations</button>
-                    <button type="button" class="types">Powder</button>
-                    <button type="button" class="types">Lip Stick</button>
-                    <button type="button" class="types">Polish </button>
+                    <button type="button" class="types">Wigs</button>
+                    <button type="button" class="types">Hair Extensions </button>
+                    <button type="button" class="types">Weave-ons</button>
                 </div>
                 
                 <div class="filter">
@@ -75,7 +74,7 @@
                     
                     <div class="filter-keys openfilter" id="filter-Keys">
                         <div class="keys">
-                        <button type="button">X-pression</button>
+                        <button type="button" class="active">X-pression</button>
                         <button type="button">Lush</button>
                         <button type="button">Darling</button>
                         <button type="button">Aviv</button>
@@ -87,8 +86,9 @@
                         </div>
                     </div>
                 </div>
+                
                 <div class="container-items">  
-                    <div class="items">
+                    <div class="items" data-category="${item.category}">
                         <span class="images"></span>
                         <span class="details">
                             <h4>Hair Attachments</h4>
@@ -96,7 +96,7 @@
                         </span>
                     </div>
                     
-                     <div class="items">
+                    <div class="items" data-category="${item.category}">
                         <span class="images"></span>
                         <span class="details">
                         <h4>Hair Attachments</h4>
@@ -104,7 +104,7 @@
                         </span>
                     </div>
   
-                    <div class="items">
+                    <div class="items" data-category="${item.category}">
                         <span class="images"></span>
                         <span class="details">
                         <h4>Hair Attachments</h4>
@@ -112,7 +112,31 @@
                         </span>
                     </div>
   
-                    <div class="items">
+                    <div class="items" data-category="${item.category}">
+                        <span class="images"></span>
+                        <span class="details">
+                            <h4>Hair Attachments</h4>
+                            <strong>Brand</strong>
+                        </span>
+                    </div>
+                    
+                    <div class="items" data-category="${item.category}">
+                        <span class="images"></span>
+                        <span class="details">
+                            <h4>Hair Attachments</h4>
+                            <strong>Brand</strong>
+                        </span>
+                    </div>
+
+                    <div class="items" data-category="${item.category}">
+                        <span class="images"></span>
+                        <span class="details">
+                            <h4>Hair Attachments</h4>
+                            <strong>Brand</strong>
+                        </span>
+                    </div>
+    
+                    <div class="items" data-category="${item.category}">
                         <span class="images"></span>
                         <span class="details">
                             <h4>Hair Attachments</h4>
@@ -122,29 +146,18 @@
                 </div>
         </div>
             
-       <div class="detail-card" id="detailcard">
+        <div class="detail-card" id="detailcard">
             <button type="button" onclick="closePanel()" class="close" >&#10005;</button>
             <div class="detail-img">
-                <img src="../images/hair.avif"></div>
-            <div class="detail-write-up"><h4>heading</h4>
-            <p>.overlay{
-        height: 100vh;
-        width: 100vw;
-        background-color: var(--overlay);
-        opacity: 0.3;
-        display: block;
-        position: fixed;
-        top: 50px;
-        bottom: 0;
-        left: 0;
-        right: 0;
-}
-
-.panel{
-        display: none;
-        transition: ease-in-out 0.3s;
-}</p></div>
-            <div class="detail-color"><span>colors</span>
+                <img src="../images/hair.avif" alt="">
+            </div>
+            <div class="detail-write-up">
+                <h4>Select an item</h4>
+            <p>Product details will appear here once you choose an item.
+            </p>
+        </div>
+        <div class="detail-color">
+            <span>colors</span>
                 <div class="colors">
                     <button class="swatch-btn">
                     <span class="color-box" aria-hidden="true" style="background:black"></span>
@@ -172,21 +185,22 @@
                 </div>
             <button type="button" class="cartbtn">Add</button></div>
         </div> 
+        
         <footer>
-    <h3>
-        <span>Kin & Tee's</span> Gallery
-    </h3>
-    <p>
-        Quality first...
-    </p>
-</footer>   
+            <h3>
+                <span>Kin & Tee's</span> Gallery
+            </h3>
+            <p>
+                Quality first...
+            </p>
+        </footer>
+            
         <div class="overlay panel" id="overlay" onclick="menuToggle()"></div>
         
         
         <script src="../js/index.js"></script>
-        <script src="../js/category.js"></script>
+        <script type="module"src="../js/category.js"></script>
     </body>
 
 </html>
-
 
