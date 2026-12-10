@@ -196,44 +196,7 @@ body{
         transition: ease-in-out 0.3s;
 }
 
-.container-items{
-        display: flex;
-        flex-direction: row;
-        gap: 15px;
-        overflow-x: auto;
-}
 
-.items{
-        height: 200px;
-        width: 50%;
-        display:grid;
-        grid-template-rows: repeat(3, 1fr);
-        box-shadow: 0 0 5px var(--shadow);
-        border-radius: 10px;
-}
-
-.images{
-        grid-row: span 2;
-        background: var(--primary);
-        border-radius: 10px 10px 0 0;
-}
-
-.details{
-        grid-row: span 1;
-        background:var(--cards);
-        border-radius: 0 0 10px 10px;
-        padding: 10px ;
-        display:flex;
-        flex-direction: column;
-}
-
-.details h4{
-        font-family: var(--head-font);
-        font-size: 0.9rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        color:var(--);
-}
 
 .container{
         padding: 15px 10px;
@@ -369,4 +332,99 @@ body{
         background-color: var(--primary);
         color: var(--button-text);
         box-shadow: 0 0 5px var(--shadow);
+}
+
+.container-items{
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
+        overflow-x: auto;
+}
+.skeleton-card {
+  height: 200px;
+  width: 70dvw;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  border-radius: 10px;
+  overflow: hidden;
+  /*box-shadow: 0 0 5px var(--shadow);*/
+  background: var(--cards);
+}
+
+.skeleton-image {
+  grid-row: span 2;
+  background: var(--tint);
+}
+
+.skeleton-details {
+  grid-row: span 1;
+  background: var(--cards);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--tint);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-line.title {
+  width: 75%;
+  height: 14px;
+}
+
+.skeleton-line.brand {
+  width: 45%;
+  height: 11px;
+}
+
+.skeleton-image,
+.skeleton-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-image::after,
+.skeleton-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: skeleton-shimmer 1.3s infinite;
+}
+
+[data-theme="dark"] .skeleton-image::after,
+[data-theme="dark"] .skeleton-line::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-image::after,
+  .skeleton-line::after {
+    animation: none;
+  }
 }

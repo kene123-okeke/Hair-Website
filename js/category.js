@@ -69,7 +69,7 @@ const MOCK_PRODUCTS = [
   {
     id: "mock-cosmetics-1",
     page: "cosmetics",
-    category: "Foundations",
+    category: "Foundation",
     brand: "Aviv",
     title: "Aviv Velvet Matte Foundation",
     price: 7800,
@@ -114,14 +114,22 @@ const selectedBrands = new Set();
 
 function getCart() {
   try {
-    return JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
-  } catch {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    console.error("Failed to read cart from localStorage:", err);
     return [];
   }
 }
 
 function saveCart(cart) {
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  } catch (err) {
+    console.error("Failed to save cart to localStorage:", err);
+  }
+
   if (typeof window.updateCartBadge === "function") {
     window.updateCartBadge();
   }
@@ -268,6 +276,8 @@ itemContainer?.addEventListener("click", (e) => {
   const card = e.target.closest(".items");
   if (!card) return;
 
+  
+
   const product = pageProducts.find((p) => p.id === card.dataset.id);
   if (!product) return;
 
@@ -313,21 +323,25 @@ addToCartBtn?.addEventListener("click", () => {
   if (!activeProduct) return;
 
   const selectedSwatch = colorsContainer?.querySelector(".swatch-btn.active");
-  const chosenColor = selectedSwatch ? selectedSwatch.dataset.color : null;
-  const qty = Math.max(1, Number(quantityInput?.value) || 1);
+  const chosenColor = selectedSwatch?.dataset.color?.trim() || null;
+
+  const rawQty = quantityInput ? Number(quantityInput.value) : 1;
+  const qty = Number.isFinite(rawQty) && rawQty >= 1 ? Math.floor(rawQty) : 1;
+  if (quantityInput) quantityInput.value = qty;
 
   const cart = getCart();
   const existingIndex = cart.findIndex(
-    (entry) => entry.id === activeProduct.id && entry.color === chosenColor
+    (entry) =>
+      String(entry.id) === String(activeProduct.id) &&
+      (entry.color ?? null) === chosenColor
   );
 
   if (existingIndex > -1) {
-    cart[existingIndex].quantity += qty;
+    cart[existingIndex].quantity = (Number(cart[existingIndex].quantity) || 0) + qty;
   } else {
     cart.push({
       id: activeProduct.id,
       title: activeProduct.title,
-      brand: activeProduct.brand || "",
       price: Number(activeProduct.price) || 0,
       image: activeProduct.image,
       color: chosenColor,
@@ -337,6 +351,7 @@ addToCartBtn?.addEventListener("click", () => {
 
   saveCart(cart);
 
+  if (quantityInput) quantityInput.value = 1;
   const originalLabel = addToCartBtn.textContent;
   addToCartBtn.textContent = "Added ✓";
   setTimeout(() => {
