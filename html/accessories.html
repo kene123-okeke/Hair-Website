@@ -16,7 +16,7 @@
         <title>Kin & Tee's Gallery</title>
         <link rel="stylesheet" href="../css/category.css">
     </head>
-    <body>
+    <body data-page="accessories">
         <div class="navbar">
             <button type="button" onclick="menuToggle()" class="menu" id="menu">
                 <span></span>
@@ -87,64 +87,37 @@
                     </div>
                 </div>
                 
-                <div class="container-items">  
-                    <div class="items" data-category="${item.category}">
-                        <span class="images"></span>
-                        <span class="details">
-                            <h4>Hair Attachments</h4>
-                            <strong>Brand</strong>
-                        </span>
-                    </div>
-                    
-                    <div class="items" data-category="${item.category}">
-                        <span class="images"></span>
-                        <span class="details">
-                        <h4>Hair Attachments</h4>
-                        <strong>Brand</strong>
-                        </span>
-                    </div>
-  
-                    <div class="items" data-category="${item.category}">
-                        <span class="images"></span>
-                        <span class="details">
-                        <h4>Hair Attachments</h4>
-                        <strong>Brand</strong>
-                        </span>
-                    </div>
-  
-                    <div class="items" data-category="${item.category}">
-                        <span class="images"></span>
-                        <span class="details">
-                            <h4>Hair Attachments</h4>
-                            <strong>Brand</strong>
-                        </span>
-                    </div>
-                    
-                    <div class="items" data-category="${item.category}">
-                        <span class="images"></span>
-                        <span class="details">
-                            <h4>Hair Attachments</h4>
-                            <strong>Brand</strong>
-                        </span>
-                    </div>
+            <div class="container-items">
+  <div class="skeleton-card" aria-hidden="true">
+    <div class="skeleton-image"></div>
+    <div class="skeleton-details">
+      <div class="skeleton-line title"></div>
+      <div class="skeleton-line brand"></div>
+    </div>
+  </div>
+  <div class="skeleton-card" aria-hidden="true">
+    <div class="skeleton-image"></div>
+    <div class="skeleton-details">
+      <div class="skeleton-line title"></div>
+      <div class="skeleton-line brand"></div>
+    </div>
+  </div>
+  <div class="skeleton-card" aria-hidden="true">
+    <div class="skeleton-image"></div>
+    <div class="skeleton-details">
+      <div class="skeleton-line title"></div>
+      <div class="skeleton-line brand"></div>
+    </div>
+  </div>
+  <div class="skeleton-card" aria-hidden="true">
+    <div class="skeleton-image"></div>
+    <div class="skeleton-details">
+      <div class="skeleton-line title"></div>
+      <div class="skeleton-line brand"></div>
+    </div>
+  </div>
+</div>
 
-                    <div class="items" data-category="${item.category}">
-                        <span class="images"></span>
-                        <span class="details">
-                            <h4>Hair Attachments</h4>
-                            <strong>Brand</strong>
-                        </span>
-                    </div>
-    
-                    <div class="items" data-category="${item.category}">
-                        <span class="images"></span>
-                        <span class="details">
-                            <h4>Hair Attachments</h4>
-                            <strong>Brand</strong>
-                        </span>
-                    </div>
-                </div>
-        </div>
             
         <div class="detail-card" id="detailcard">
             <button type="button" onclick="closePanel()" class="close" >&#10005;</button>

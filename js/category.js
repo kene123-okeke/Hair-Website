@@ -29,7 +29,7 @@ const MOCK_PRODUCTS = [
     category: "Hair Extensions",
     brand: "X-pression",
     title: "X-pression Ultra Braid",
-    price: 4500,
+    price: 5300,
     image: "../images/hair.avif",
     description: "Lightweight braiding hair for box braids, twists, and protective styles.",
     colors: [
@@ -44,7 +44,7 @@ const MOCK_PRODUCTS = [
     category: "Wigs",
     brand: "Darling",
     title: "Darling Soft Wave Wig",
-    price: 26500,
+    price: 5300,
     image: "../images/hair.avif",
     description: "Natural-looking wave texture with an adjustable inner cap.",
     colors: [
@@ -58,7 +58,7 @@ const MOCK_PRODUCTS = [
     category: "Weave-ons",
     brand: "Lush",
     title: "Lush Silky Straight Bundle",
-    price: 11500,
+    price: 3500,
     image: "../images/hair.avif",
     description: "Smooth, tangle-free weave-on for sleek everyday looks.",
     colors: [
@@ -85,9 +85,9 @@ const MOCK_PRODUCTS = [
     page: "articles",
     category: "Dryers",
     brand: "Attachment",
-    title: "Salon Bonnet Hair Dryer",
+    title: "Sonar Hair Dryer",
     price: 19500,
-    image: "../images/accessories.avif",
+    image: "../images/sonar-dryer.avif",
     description: "Even heat distribution for setting styles and deep conditioning.",
     colors: [
       { name: "Black", swatch: "#111111" }
@@ -206,7 +206,7 @@ function applyStoreFilters() {
 
 window.applyStoreFilters = applyStoreFilters;
 
-async function loadProducts(pageName) {
+/*async function loadProducts(pageName) {
   if (!itemContainer) return;
   itemContainer.innerHTML = `<p>Loading products...</p>`;
 
@@ -232,7 +232,7 @@ async function loadProducts(pageName) {
     console.error("Failed to load products from Firebase:", err);
     itemContainer.innerHTML = `<p>Unable to load products right now.</p>`;
   }
-}
+}*/
 
 // Category filter buttons
 const categoryBtns = document.querySelectorAll(".categories .types");
@@ -344,6 +344,51 @@ addToCartBtn?.addEventListener("click", () => {
     closePanel();
   }, 500);
 });
+
+
+function renderSkeletons(count = 4) {
+  if (!itemContainer) return;
+
+  itemContainer.innerHTML = Array.from({ length: count }, () => `
+    <div class="skeleton-card" aria-hidden="true">
+      <div class="skeleton-image"></div>
+      <div class="skeleton-details">
+        <div class="skeleton-line title"></div>
+        <div class="skeleton-line brand"></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function loadProducts(pageName) {
+  if (!itemContainer) return;
+  renderSkeletons(4);
+
+ if (USE_MOCK_DATA) {
+  await new Promise((resolve) => setTimeout(resolve, 1500));
+  pageProducts = MOCK_PRODUCTS.filter(
+    (item) => (item.page || "hair").toLowerCase() === pageName.toLowerCase()
+  );
+  applyStoreFilters();
+  return;
+}
+
+
+  try {
+    const q = query(collection(db, "products"), where("page", "==", pageName));
+    const snap = await getDocs(q);
+
+    pageProducts = snap.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    applyStoreFilters();
+  } catch (err) {
+    console.error("Failed to load products from Firebase:", err);
+    itemContainer.innerHTML = `<p>Unable to load products right now.</p>`;
+  }
+}
 
 const currentPage = document.body.dataset.page || "hair";
 loadProducts(currentPage);
