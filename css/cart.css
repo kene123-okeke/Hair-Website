@@ -294,7 +294,7 @@ body{
 }
 
 .ads{
-        margin-bottom: 15vh;
+        margin-bottom: 40vh;
 }
 .ads h3{
         font-size: 1.4rem;
@@ -307,7 +307,7 @@ body{
         display: flex;
         flex-direction: column;
         gap: 15px;
-        position: sticky;
+        position: fixed;
         bottom: 0;
         right: 0;
         left: 0;
@@ -337,12 +337,15 @@ body{
 .container-items{
         display: flex;
         flex-direction: row;
+        align-items: flex-start;
+        justify-content: left;
         gap: 15px;
         overflow-x: auto;
 }
 .skeleton-card {
   height: 200px;
-  width: 70dvw;
+  width: 10px;
+  flex: 0 0 160px;
   display: grid;
   grid-template-rows: repeat(3, 1fr);
   border-radius: 10px;

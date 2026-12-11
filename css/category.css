@@ -404,6 +404,7 @@ body{
         overflow-y: auto;
         display: none;
         transition: ease-in-out 0.5s;
+        z-index: 99;
 }
 
 .close{
