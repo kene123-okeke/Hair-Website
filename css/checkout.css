@@ -186,3 +186,13 @@ main{
     font-size: 1.05rem;
     color: var(--topic);
 }
+
+#deliveryAddressWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#orderConfirmation{
+    display:none;
+}

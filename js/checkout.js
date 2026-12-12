@@ -223,6 +223,7 @@ formEl?.addEventListener("submit", (e) => {
 
   if (confirmationEl) {
     confirmationEl.hidden = false;
+    confirmationEl.style.display = "block";
     confirmationEl.innerHTML = `
       <h4>Order Recorded (${orderRef})</h4>
       <p>Thank you, <strong>${customerName}</strong> (${customerPhone}).</p>
