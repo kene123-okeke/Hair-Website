@@ -50,38 +50,38 @@
                 <main>
                         <div class="page-link"><a href="index.html">Home</a>/<a href="cart.html">Cart</a>/<a href="checkout.html">Checkout</a></div>
 
-                        <h2>Checkout</h2>
+                        <h2 class="page-title">Checkout</h2>
 
                         <div class="stepper" role="tablist" aria-label="checkout steps">
-                                <button type="button" class="step-pill active" data-goto-step="1">1. contact &amp; Address</button>
-                                <button type="button" class="step-pill" data-goto-step="2">2. Delivery &amp; Payment</button>
-                                <button type="button" class="step-pill" data-goto-step="3">3. Review</button>
+                                <button type="button" class="step-pill active" data-goto-step="1"></button>
+                                <button type="button" class="step-pill" data-goto-step="2"></button>
+                                <button type="button" class="step-pill" data-goto-step="3"></button>
                         </div>
 
                         <form id="checkoutForm" class="chackout-form" novalidate> 
-                                <section class="chechout-step active" data-step="1">
-                                        <div class="checkour-card">
+                                <section class="checkout-step active" data-step="1">
+                                        <div class="checkout-card">
                                                 <h3>Contact</h3>
                                                 <label for="customerName">Full name</label>
-                                                <input type="text" id="customerName" required placeholder="Your full name">
+                                                <input type="text" id="customerName" placeholder="Your full name">
 
                                                 <label for="customerPhone">Phone / WhatsApp</label>
-                                                <input type="tel" id="customerPhone" required placeholder="e.g 080********">
+                                                <input type="tel" id="customerPhone"  placeholder="e.g 080********">
 
                                                 <label for="customerEmail">Email</label>
-                                                <input type="email" id="customerEmail" required placeholder="Your email address">
+                                                <input type="email" id="customerEmail"  placeholder="Your email address">
                                         </div>
 
                                         <div class="checkout-card">
                                                 <h3>Delivery Address</h3>
                                                 <div id="deliveryAddressWrap">
                                                         <label for="deliveryAddress">State, City, Area &amp; Street</label>
-                                                        <textarea rows="2" id="deliveryAddress" required placeholder="State, City, Area &AMP; Street Address"></textarea>
+                                                        <textarea rows="2" id="deliveryAddress" placeholder="State, City, Area &AMP; Street Address"></textarea>
                                                 </div>
                                         </div>
 
                                         <div class="step-actions">
-                                                <button type="button" class="step-next-btn" data-next-step="2">Continue to Delivery &amp; Payment</button>
+                                                <button type="button" id="first-next-btn"class="step-next-btn" data-next-step="2">Continue to Delivery &amp; Payment</button>
                                         </div>
                                 </section>
 
