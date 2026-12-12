@@ -1,48 +1,210 @@
 <!DOCTYPE html>
-<html>
- <script>
-         (function() {
-                 try {
-                         const saved = localStorage.getItem('theme');
-                         const dark = saved === 'dark' ||
-                                 (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
-                         if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-                 } catch (e) {}
-         })();
- </script>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Kin & Tee's Gallery</title>
- <link rel="stylesheet" href="../css/cart.css">
- </head>
+<html lang="en">
+        <head>
+                <script>
+                (function () {
+                        try {
+                        const saved = localStorage.getItem('theme');
+                        const dark  = saved === 'dark' ||
+                                (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
+                        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+                        } catch (e) {}
+                        })();
+                </script>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Kin & Tee's Gallery</title>
+                <link rel="stylesheet" href="../css/base.css" >
+                <link id="layout-style" rel="stylesheet" href="../css/index.css">
+                <link id="checkout-style" rel="stylesheet" href="../css/checkout.css">
+        </head>
+        <body>
+                <header class="navbar">
+                        <button type="button" onclick="menuToggle()" class="menu" id="menu">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                        </button>
+                        <h2><span>Kin & Tee's</span> Gallery</h2>
+                        <nav class="nav-links" id="navlinks">
+                                <div class="links">
+                                        <a href="index.html">Home</a>
+                                        <a href="hair.html">Hair</a>
+                                        <a href="cosmetics.html">Cosmetics</a>
+                                        <a href="accessories.html">Accessories</a>
+                                        <a href="articles.html">Articles</a>
+                                        <a href="#">Wishlist</a>
+                                        <input type="text" placeholder="Search...">
+                                        <button id="theme-toggle" aria-label="Toggle dark mode">&#9728;</button>
+                                </div>
+                                <div class="bottom-writeup">
+                                        <h4><span>Kin & Tee's</span> Gallery</h4>
+                                        <p>Quality First...</p>
+                                </div>
+                        </nav>
+                        <div class="cart-div">
+                                <a href="cart.html" class="cart">Cart</a>
+                        </div>
+                </header>
 
-<body>
-      <div class="navbar">
-        <button type="button" onclick="menuToggle()" class="menu" id="menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-        
-        <h2><span>Kin & Tee's</span> Gallery</h2>
-        <div class="nav-links" id="navlinks">
-            <a href="index.html">Home</a>
-            <a href="hair.html">Hair</a>
-            <a href="cosmetics.html">Cosmetics</a>
-            <a href="accessories.html">Accessories</a>
-            <a href="articles.html">Articles</a>
-            <a href="#">Wishlist</a>
-            <input type="text" placeholder="Search...">
-            <button id="theme-toggle" aria-label="Toggle dark mode">&#9728;</button>
+                <main>
+                        <div class="page-link"><a href="index.html">Home</a>/<a href="cart.html">Cart</a>/<a href="checkout.html">Checkout</a></div>
 
-        </div>
-        <a href="cart.html" class="cart">Cart</a>
+                        <h2>Checkout</h2>
 
-        
-    </div>
-    
-      <div class="overlay panel" id="overlay" onclick="menuToggle()"></div>
-    <script src="../js/index.js"></script>
-</body>
+                        <div class="stepper" role="tablist" aria-label="checkout steps">
+                                <button type="button" class="step-pill active" data-goto-step="1">1. contact &amp; Address</button>
+                                <button type="button" class="step-pill" data-goto-step="2">2. Delivery &amp; Payment</button>
+                                <button type="button" class="step-pill" data-goto-step="3">3. Review</button>
+                        </div>
 
+                        <form id="checkoutForm" class="chackout-form" novalidate> 
+                                <section class="chechout-step active" data-step="1">
+                                        <div class="checkour-card">
+                                                <h3>Contact</h3>
+                                                <label for="customerName">Full name</label>
+                                                <input type="text" id="customerName" required placeholder="Your full name">
+
+                                                <label for="customerPhone">Phone / WhatsApp</label>
+                                                <input type="tel" id="customerPhone" required placeholder="e.g 080********">
+
+                                                <label for="customerEmail">Email</label>
+                                                <input type="email" id="customerEmail" required placeholder="Your email address">
+                                        </div>
+
+                                        <div class="checkout-card">
+                                                <h3>Delivery Address</h3>
+                                                <div id="deliveryAddressWrap">
+                                                        <label for="deliveryAddress">State, City, Area &amp; Street</label>
+                                                        <textarea rows="2" id="deliveryAddress" required placeholder="State, City, Area &AMP; Street Address"></textarea>
+                                                </div>
+                                        </div>
+
+                                        <div class="step-actions">
+                                                <button type="button" class="step-next-btn" data-next-step="2">Continue to Delivery &amp; Payment</button>
+                                        </div>
+                                </section>
+
+
+                                <section class="checkout-step" data-step="2">
+                                        <div class="checkout-card">
+                                                <h3>Delivery Method</h3>
+                                                <label class="radio-option">
+                                                        <input type="radio" name="deliveryMethod" value="standard" chaecked>
+                                                        <span>Standard Delivery</span>
+                                                </label>
+                                                <label class="radio-option">
+                                                        <input type="radio" name="deliveryMethod" value="pickup">
+                                                        <span>Store Pickup (Free)</span>
+                                                </label>
+                                        </div>
+
+                                        <div class="checkout-card">
+                                                <h3>Payment preference</h3>
+                                                <label class="radio-option">
+                                                        <input type="radio" name="paymentMethod" value="transfer" checked>
+                                                        <span>Bank Transfer / Order Confirmation</span>
+                                                </label>
+                                                <label class="radio-option">
+                                                        <input type="radio" name="paymentMethod" value="pay_on_delivery">
+                                                        <span>Pay on by Card</span>
+                                                </label>
+
+                                                <label for="orderNotes">Order note (optional)</label>
+                                                <input type="text" id="orderNotes" placeholder="Color/delivery instructions">
+                                        </div>
+
+                                        <div class="step-actions split">
+                                                <button type="button" class="step-back-btn" data-prev-step="1">Back</button>
+                                                <button type="button" class="step-next-btn" data-next-step="3">Review Order</button>
+                                        </div>
+                                </section>
+
+                                <section class="checkout-step" data-step="3">
+                                        <div class="checkout-card">
+                                                <h3>Order summary</h3>
+                                                <div id="checkoutItems" class="checkout-items"></div>
+                                                <div id="reviewDetails" class="review-details"></div>
+                                                <div class="checkout-totals">
+                                                        <span><span>Subtotal</span><strong id="checkoutSubtotal">₦0</strong></span>
+                                                        <span><span>Delivery</span><strong id="checkoutDelivery">₦0</strong></span>
+                                                        <span class="checkout-grand-total"><span>Total</span><strong id="checkoutTotal">₦0</strong></span>
+                                                </div>
+                                        </div>
+
+                                        <div class="step-actions split">
+                                                <button type="button" class="step-back-btn" data-prev-step="2">Back</button>
+                                                <button type="submit" class="place-order-btn">Place Order</button>
+                                        </div>
+                                </section>
+                        </form>
+
+                        <div id="orderConfirmation" class="checkout-card order-confirmation" hidden></div>
+                </main>
+                <div class="overlay panel" id="overlay" onclick="menuToggle()"></div>
+                <script>
+                        function menuToggle() {
+                                document.getElementById("navlinks").classList.toggle("open");
+                                document.getElementById("overlay").classList.toggle("panel");
+                                
+                        }
+
+
+                                // 2. Dark/Light Theme Toggle with Safety Checks
+                        const toggleBtn = document.getElementById("theme-toggle");
+                        const htmlElement = document.documentElement;
+                        const themeIcon = document.getElementById("theme-icon");
+
+                        const MOON = "\u263E"; // 🌙 shown in light mode (click to go dark)
+                        const SUN  = "\u2600"; // ☀️ shown in dark mode (click to go light)
+
+
+                                if (toggleBtn) {
+                                // Set the button label to match the theme already applied by the head script
+                                toggleBtn.textContent =
+                                htmlElement.getAttribute("data-theme") === "dark" ? SUN : MOON;
+
+                                toggleBtn.addEventListener("click", () => {
+                                if (htmlElement.getAttribute("data-theme") === "dark") {
+                                htmlElement.removeAttribute("data-theme");
+                                localStorage.setItem("theme", "light");
+                                toggleBtn.textContent = MOON;
+                                } else {
+                                htmlElement.setAttribute("data-theme", "dark");
+                                localStorage.setItem("theme", "dark");
+                                toggleBtn.innerText = SUN;
+                                }
+                                });
+                                }
+
+                                // Filter open toggle 
+
+                                function filterOpenToggle() {
+                                const filterToggle = document.querySelector(".filter-keys");
+                                filterToggle.classList.toggle("openfilter");
+                                }
+
+                                const searchInput = document.querySelector('.navlinks input[type="text"]');
+
+                                if (searchInput) {
+                                searchInput.addEventListener('input', (e) => {
+                                if (typeof window.applyStoreFilters === "function") {
+                                window.applyStoreFilters();
+                                return; // Exit if the function is defined and called
+                                }
+                                
+                                const query = e.target.value.toLowerCase();
+                                const cards = document.querySelectorAll(".container-item .item, .item-container .items");
+
+                                cards.forEach(card => {
+                                const title = card.querySelector("h4").textContent.toLowerCase() || "";
+                                const brand = card.querySelector("strong").textContent.toLowerCase() || "";
+                                const matches = title.includes(query) || brand.includes(query);
+                                card.style.display = matches ? "" : "none";
+                                });
+                                });
+                                }
+                </script>
+                <script src="../js/checkout.js"></script>
+        </body>
 </html>

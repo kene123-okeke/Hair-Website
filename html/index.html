@@ -5,8 +5,8 @@
         (function () {
             try {
                 const saved = localStorage.getItem('theme');
-                 const dark  = saved === 'dark' ||
-                  (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
+                const dark  = saved === 'dark' ||
+                    (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
                 if (dark) document.documentElement.setAttribute('data-theme', 'dark');
                 } catch (e) {}
             })();
