@@ -426,6 +426,7 @@ footer{
 
 .col span{
         color: var(--body-text);
+        font-weight: 400;
         margin-bottom: 5px;
 }
 .col a{
