@@ -1,6 +1,6 @@
 const CART_STORAGE_KEY = "kinAndTeesCart";
 const STANDARD_DELIVERY_FEE = 2500;
-const FREE_DELIVERY_THRESHOLD = 50000;
+const FREE_DELIVERY_THRESHOLD = 150000;
 
 const cartItemsContainer = document.querySelector(".cart-addition");
 const cartCountEl = document.getElementById("cartNumber");
@@ -156,9 +156,29 @@ cartItemsContainer?.addEventListener("click", (e) => {
 
 // Keep cart synced if updated in another tab
 window.addEventListener("storage", (e) => {
-  if (e.key === CART_STORAGE_KEY) {
+    if (e.key === CART_STORAGE_KEY) {
     renderCart();
-  }
+    }
 });
 
 renderCart();
+
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+function syncCheckoutButton(cart) {
+    if (!checkoutBtn) return;
+    checkoutBtn.disabled = cart.length === 0;
+}
+
+// Call inside renderCart() right after updateSummaryUI(cart):
+// syncCheckoutButton(cart);
+
+checkoutBtn?.addEventListener("click", () => {
+    const cart = readCart();
+    if (!cart.length) return;
+
+    const summary = calculateSummary(cart);
+  // Option A: Save summary & go to a dedicated checkout page
+    sessionStorage.setItem("kinAndTeesCheckout", JSON.stringify({ items: cart, ...summary }));
+    window.location.href = "checkout.html";
+});
