@@ -1,25 +1,41 @@
 const layoutStyle = document.getElementById("layout-style");
-const desktopQuery = window.matchMedia("(min-width:500px)");
+const desktopQuery = window.matchMedia("(min-width:700px)");
+
+function resetMobileMenu() {
+  const navLinks = document.getElementById("navlinks");
+  const overLay = document.getElementById("overlay");
+  if (navLinks) navLinks.classList.remove("open");
+  if (overLay) overLay.classList.add("panel");
+}
 
 function applyLayoutStylesheet(e){
   if (!layoutStyle) return;
   layoutStyle.href = e.matches ? "../css/index_desktop.css" : "../css/index.css";
 
-  if (e.matches) {
-    // Desktop layout adjustments
-    document.getElementById("navlinks").classList.remove("open");
-    document.getElementById("overlay").classList.remove("panel");
-  }
+  resetMobileMenu();
 }
 
 applyLayoutStylesheet(desktopQuery);
 desktopQuery.addEventListener("change", applyLayoutStylesheet);
 
+window.addEventListener("resize", () => {
+  if (window.innerWidth <= 700){
+    resetMobileMenu();
+  }
+})
+
+
 function menuToggle() {
-  document.getElementById("navlinks").classList.toggle("open");
-  document.getElementById("overlay").classList.toggle("panel");
+  const navLinks = document.getElementById("navlinks");
+  const overLay = document.getElementById("overlay");
   
+  if(!navLinks || !overLay)return;
+
+  const isOpen =navLinks.classList.toggle("open");
+  overLay.classList.toggle("panel", !isOpen)
+
 }
+
 
 
 // 2. Dark/Light Theme Toggle with Safety Checks
@@ -56,7 +72,7 @@ function filterOpenToggle() {
   filterToggle.classList.toggle("openfilter");
 }
 
-const searchInput = document.querySelector('.navlinks input[type="text"]');
+const searchInput = document.querySelector('.nav-links input[type="text"]');
 
 if (searchInput) {
   searchInput.addEventListener('input', (e) => {

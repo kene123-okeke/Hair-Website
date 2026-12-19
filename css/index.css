@@ -463,7 +463,7 @@ footer{
         right: 0;
 }
 
-.panel{
+.overlay.panel{
         display: none;
         transition: ease-in-out 0.3s;
 }

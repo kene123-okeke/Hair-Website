@@ -14,10 +14,11 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Kin & Tee's Gallery</title>
-        <link rel="stylesheet" href="../css/category.css" >
-        <link id="layout-style" rel="stylesheet" href="../css/category.css">
+        <link rel="stylesheet" href="../css/base.css" >
+        <link id="layout-style" rel="stylesheet" href="../css/index.css">
+        <link id="category-style" rel="stylesheet" href="../css/category.css">
     </head>
-    <body>
+    <body data-page="hair">
         <header class="navbar">
             <button type="button" onclick="menuToggle()" class="menu" id="menu">
                 <span></span>
@@ -33,7 +34,6 @@
                 <a href="cosmetics.html">Cosmetics</a>
                 <a href="accessories.html">Accessories</a>
                 <a href="articles.html">Articles</a>
-                <a href="#">Wishlist</a>
                 <input type="text" placeholder="Search...">
                 <button id="theme-toggle" aria-label="Toggle dark mode">&#9728;</button>
                 </div>
@@ -69,8 +69,8 @@
                         <button type="button" class="types">Weave-ons</button>
                     </section>
                     
-                    <div class="filter">
-                        <button type="button" onclick="filterOpenToggle()"><i>  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <aside class="filter">
+                        <button id="filterbtn" type="button" onclick="filterOpenToggle()"><i>  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="4" y1="6" x2="20" y2="6"></line>
         <line x1="7" y1="12" x2="17" y2="12"></line>
         <line x1="10" y1="18" x2="14" y2="18"></line>
@@ -84,13 +84,28 @@
                             <button type="button">Darling</button>
                             <button type="button">Aviv</button>
                             <button type="button">Attachment</button>
+                             <button type="button" class="active">X-pression</button>
+                            <button type="button">Lush</button>
+                            <button type="button">Darling</button>
+                            <button type="button">Aviv</button>
+                            <button type="button">Attachment</button>
+                             <button type="button" class="active">X-pression</button>
+                            <button type="button">Lush</button>
+                            <button type="button">Darling</button>
+                            <button type="button">Aviv</button>
+                            <button type="button">Attachment</button>
+                             <button type="button" class="active">X-pression</button>
+                            <button type="button">Lush</button>
+                            <button type="button">Darling</button>
+                            <button type="button">Aviv</button>
+                            <button type="button">Attachment</button>
                             </div>
                             
                             <div class="applyBtn">
                                 <button type="button" class="apply" onclick="filterOpenToggle()">&#10003; Apply</button>
                             </div>
                         </div>
-                    </div>
+                    </aside>
                     
                     <section class="container-items">
                         <div class="skeleton-card" aria-hidden="true">
@@ -164,7 +179,7 @@
                 <button type="button" class="cartbtn">Add</button></div>
             </div> 
         </main>
-        <footer>
+        <footer class="small-footer">
             <h3>
                 <span>Kin & Tee's</span> Gallery
             </h3>

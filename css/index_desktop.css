@@ -13,7 +13,7 @@ body{
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 3vh 2vw;
+        padding: 1vh 2vw;
         position: sticky;
         top: 0;
         right: 0;
@@ -560,4 +560,8 @@ footer{
   .skeleton-line::after {
     animation: none;
   }
+}
+
+.overlay{
+        display: none;
 }
