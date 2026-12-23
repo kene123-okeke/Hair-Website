@@ -359,7 +359,7 @@ body{
         font-size: 0.9rem;
         font-weight: 700;
         text-transform: uppercase;
-        color:var(--);
+        color:var(--item-name);
 }
 
 .promo{
@@ -431,7 +431,7 @@ footer{
 .mission-statement p{
         font-family: var(--text-font);
         font-size: 1rem;
-        color:var(--text);
+        color:var(--body-text);
         text-indent: 5px;
         text-align: center;
 }
@@ -449,13 +449,17 @@ footer{
 }
 
 .col span{
-        color: var(--body-text);
+        /* color: var(--body-text); */
         margin-bottom: 5px;
+        font-family: var(--head-font);
+        font-weight: 500;
 }
 .col a{
         color: var(--text);
         text-decoration:none;
         margin-bottom:3px;
+        font-family: var(--text-font);
+        
 }
 
 .socials{

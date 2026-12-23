@@ -14,6 +14,10 @@
         --overlay: #5a5a5a;
         --shadow:#1b1f2a;
         --button-text:#f3f3f3;
+        --success: #6fcf97;
+        --rating: #f5b85c;
+        --cart: #3a2e2a;
+        --item-name: #14325c;
         --text-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         --head-font: Georgia, 'Times New Roman', Times, serif;
         color-scheme: light;
@@ -32,6 +36,7 @@
         --promo:#2a1f28;
         --tint:#1e3a5f;
         --text:#aab4c3;
+        --item-name: #f5b85c;
         --title:#f3f3f3;
         --overlay:#5a5a5a;
         color-scheme: dark;

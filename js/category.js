@@ -24,7 +24,7 @@ const CART_STORAGE_KEY = "kinAndTeesCart";
 
 const layoutStyle = document.getElementById("layout-style");
 const categoryLayoutStyle = document.getElementById("category-style");
-const desktopQuery = window.matchMedia("(min-width:720px)");
+const desktopQuery = window.matchMedia("(min-width:756px)");
 
 function applyLayoutStylesheet(e){
     if (!layoutStyle) return;
