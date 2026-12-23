@@ -100,9 +100,20 @@ function updateSummaryUI(cart) {
   }
 }
 
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+function syncCheckoutButton(cart) {
+    if (!checkoutBtn) return;
+    const isEmpty = !Array.isArray(cart) || cart.length === 0;
+    checkoutBtn.disabled = isEmpty;
+    checkoutBtn.setAttribute("aria-disabled", String(isEmpty));
+}
+
 function renderCart() {
   const cart = readCart();
   updateSummaryUI(cart);
+  syncCheckoutButton(cart);
+  
 
   if (!cartItemsContainer) return;
 
@@ -163,12 +174,8 @@ window.addEventListener("storage", (e) => {
 
 renderCart();
 
-const checkoutBtn = document.getElementById("checkoutBtn");
 
-function syncCheckoutButton(cart) {
-    if (!checkoutBtn) return;
-    checkoutBtn.disabled = cart.length === 0;
-}
+
 
 // Call inside renderCart() right after updateSummaryUI(cart):
 // syncCheckoutButton(cart);

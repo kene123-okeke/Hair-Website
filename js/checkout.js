@@ -216,7 +216,7 @@ formEl?.addEventListener("submit", (e) => {
   const { subtotal, deliveryFee, total } = computeTotals(cart);
   const customerName = document.getElementById("customerName")?.value.trim() || "";
   const customerPhone = document.getElementById("customerPhone")?.value.trim() || "";
-  const orderRef = "KT-" + Date.now().toString().slice(-6);
+  const orderRef = "KTG-" + Date.now().toString().slice(-6);
 
   clearCart();
   formEl.style.display = "none";

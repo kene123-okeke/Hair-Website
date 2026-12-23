@@ -191,8 +191,9 @@ main{
         position: fixed;
         top: 20dvh;
         bottom: 10dvh;
-        left: 35dvw;
-        right: 35dvw;
+        left: 35%;
+        right: 35%;
+        width: 375px;
         background-color: var(--cards);
         border-radius: 15px;
         padding: 0;

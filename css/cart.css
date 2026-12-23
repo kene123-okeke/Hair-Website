@@ -338,7 +338,7 @@ body{
 }
 
 .bottom-checkout span button:disabled{
-        opacity: 0.5;
+        opacity: 0.7;
         cursor: not-allowed;
 }
 .container-items{
@@ -350,6 +350,9 @@ body{
         overflow-x: auto;
 }
 
+.items{
+        width: 250px;
+}
 .container-items::-webkit-scrollbar {
         display: none;
 }

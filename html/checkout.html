@@ -33,7 +33,6 @@
                                         <a href="cosmetics.html">Cosmetics</a>
                                         <a href="accessories.html">Accessories</a>
                                         <a href="articles.html">Articles</a>
-                                        <a href="#">Wishlist</a>
                                         <input type="text" placeholder="Search...">
                                         <button id="theme-toggle" aria-label="Toggle dark mode">&#9728;</button>
                                 </div>
@@ -48,95 +47,108 @@
                 </header>
 
                 <main>
+                        
                         <div class="page-link"><a href="index.html">Home</a>/<a href="cart.html">Cart</a>/<a href="checkout.html">Checkout</a></div>
+                        <div class="top-title">
+                                <h2 class="page-title">Checkout</h2>
 
-                        <h2 class="page-title">Checkout</h2>
-
-                        <div class="stepper" role="tablist" aria-label="checkout steps">
-                                <button type="button" class="step-pill active" data-goto-step="1"></button>
-                                <button type="button" class="step-pill" data-goto-step="2"></button>
-                                <button type="button" class="step-pill" data-goto-step="3"></button>
+                                <div class="stepper" role="tablist" aria-label="checkout steps">
+                                        <button type="button" class="step-pill active" data-goto-step="1"></button>
+                                        <button type="button" class="step-pill" data-goto-step="2"></button>
+                                        <button type="button" class="step-pill" data-goto-step="3"></button>
+                                </div>
                         </div>
+                        <form id="checkoutForm" class="chackout-form" novalidate>
+                                <div class="details-input">
+                                        <section class="checkout-step active" data-step="1">
+                                                <div class="checkout-card">
+                                                        <h3>Contact</h3>
+                                                        <div class="contact-tab">
+                                                                <div class="name">
+                                                                        <label for="customerName">Full name</label>
+                                                                        <input type="text" id="customerName" placeholder="Your full name">
+                                                                </div>
+                                                                
+                                                                <div class="contact">
+                                                                        <label for="customerPhone">Phone / WhatsApp</label>
+                                                                        <input type="tel" id="customerPhone"  placeholder="e.g 080********">
+                                                                </div>
+                                                                <div class="email">
+                                                                        <label for="customerEmail">Email</label>
+                                                                        <input type="email" id="customerEmail"  placeholder="Your email address">
+                                                                </div>
 
-                        <form id="checkoutForm" class="chackout-form" novalidate> 
-                                <section class="checkout-step active" data-step="1">
-                                        <div class="checkout-card">
-                                                <h3>Contact</h3>
-                                                <label for="customerName">Full name</label>
-                                                <input type="text" id="customerName" placeholder="Your full name">
-
-                                                <label for="customerPhone">Phone / WhatsApp</label>
-                                                <input type="tel" id="customerPhone"  placeholder="e.g 080********">
-
-                                                <label for="customerEmail">Email</label>
-                                                <input type="email" id="customerEmail"  placeholder="Your email address">
-                                        </div>
-
-                                        <div class="checkout-card">
-                                                <h3>Delivery Address</h3>
-                                                <div id="deliveryAddressWrap">
-                                                        <label for="deliveryAddress">State, City, Area &amp; Street</label>
-                                                        <textarea rows="2" id="deliveryAddress" placeholder="State, City, Area &AMP; Street Address"></textarea>
+                                                                
+                                                        </div>
                                                 </div>
-                                        </div>
 
-                                        <div class="step-actions">
-                                                <button type="button" id="first-next-btn"class="step-next-btn" data-next-step="2">Continue to Delivery &amp; Payment</button>
-                                        </div>
-                                </section>
-
-
-                                <section class="checkout-step" data-step="2">
-                                        <div class="checkout-card">
-                                                <h3>Delivery Method</h3>
-                                                <label class="radio-option">
-                                                        <input type="radio" name="deliveryMethod" value="standard" chaecked>
-                                                        <span>Standard Delivery</span>
-                                                </label>
-                                                <label class="radio-option">
-                                                        <input type="radio" name="deliveryMethod" value="pickup">
-                                                        <span>Store Pickup (Free)</span>
-                                                </label>
-                                        </div>
-
-                                        <div class="checkout-card">
-                                                <h3>Payment preference</h3>
-                                                <label class="radio-option">
-                                                        <input type="radio" name="paymentMethod" value="transfer" checked>
-                                                        <span>Bank Transfer / Order Confirmation</span>
-                                                </label>
-                                                <label class="radio-option">
-                                                        <input type="radio" name="paymentMethod" value="pay_on_delivery">
-                                                        <span>Pay on by Card</span>
-                                                </label>
-
-                                                <label for="orderNotes">Order note (optional)</label>
-                                                <input type="text" id="orderNotes" placeholder="Color/delivery instructions">
-                                        </div>
-
-                                        <div class="step-actions split">
-                                                <button type="button" class="step-back-btn" data-prev-step="1">Back</button>
-                                                <button type="button" class="step-next-btn" data-next-step="3">Review Order</button>
-                                        </div>
-                                </section>
-
-                                <section class="checkout-step" data-step="3">
-                                        <div class="checkout-card">
-                                                <h3>Order summary</h3>
-                                                <div id="checkoutItems" class="checkout-items"></div>
-                                                <div id="reviewDetails" class="review-details"></div>
-                                                <div class="checkout-totals">
-                                                        <span><span>Subtotal</span><strong id="checkoutSubtotal">₦0</strong></span>
-                                                        <span><span>Delivery</span><strong id="checkoutDelivery">₦0</strong></span>
-                                                        <span class="checkout-grand-total"><span>Total</span><strong id="checkoutTotal">₦0</strong></span>
+                                                <div class="checkout-card">
+                                                        <h3>Delivery Address</h3>
+                                                        <div id="deliveryAddressWrap">
+                                                                <label for="deliveryAddress">State, City, Area &amp; Street</label>
+                                                                <textarea rows="2" id="deliveryAddress" placeholder="State, City, Area &AMP; Street Address"></textarea>
+                                                        </div>
                                                 </div>
-                                        </div>
 
-                                        <div class="step-actions split">
-                                                <button type="button" class="step-back-btn" data-prev-step="2">Back</button>
-                                                <button type="submit" class="place-order-btn">Place Order</button>
-                                        </div>
-                                </section>
+                                                <div class="step-actions">
+                                                        <button type="button" id="first-next-btn"class="step-next-btn" data-next-step="2">Continue to Delivery &amp; Payment</button>
+                                                </div>
+                                        </section>
+
+
+                                        <section class="checkout-step" data-step="2">
+                                                <div class="checkout-card">
+                                                        <h3>Delivery Method</h3>
+                                                        <label class="radio-option">
+                                                                <input type="radio" name="deliveryMethod" value="standard" chaecked>
+                                                                <span>Standard Delivery</span>
+                                                        </label>
+                                                        <label class="radio-option">
+                                                                <input type="radio" name="deliveryMethod" value="pickup">
+                                                                <span>Store Pickup (Free)</span>
+                                                        </label>
+                                                </div>
+
+                                                <div class="checkout-card">
+                                                        <h3>Payment preference</h3>
+                                                        <label class="radio-option">
+                                                                <input type="radio" name="paymentMethod" value="transfer" checked>
+                                                                <span>Bank Transfer / Order Confirmation</span>
+                                                        </label>
+                                                        <label class="radio-option">
+                                                                <input type="radio" name="paymentMethod" value="pay_on_delivery">
+                                                                <span>Pay on by Card</span>
+                                                        </label>
+
+                                                        <label for="orderNotes">Order note (optional)</label>
+                                                        <input type="text" id="orderNotes" placeholder="Color/delivery instructions">
+                                                </div>
+
+                                                <div class="step-actions split">
+                                                        <button type="button" class="step-back-btn" data-prev-step="1">Back</button>
+                                                        <button type="button" class="step-next-btn" data-next-step="3">Review Order</button>
+                                                </div>
+                                        </section>
+                                </div>
+                                <div class="cart-summary">
+                                        <section class="checkout-step" data-step="3">
+                                                <div class="checkout-card">
+                                                        <h3>Order summary</h3>
+                                                        <div id="checkoutItems" class="checkout-items"></div>
+                                                        <div id="reviewDetails" class="review-details"></div>
+                                                        <div class="checkout-totals">
+                                                                <span><span>Subtotal</span><strong id="checkoutSubtotal">₦0</strong></span>
+                                                                <span><span>Delivery</span><strong id="checkoutDelivery">₦0</strong></span>
+                                                                <span class="checkout-grand-total"><span>Total</span><strong id="checkoutTotal">₦0</strong></span>
+                                                        </div>
+                                                </div>
+
+                                                <div class="step-actions split">
+                                                        <button type="button" class="step-back-btn" data-prev-step="2">Back</button>
+                                                        <button type="submit" class="place-order-btn">Place Order</button>
+                                                </div>
+                                        </section>
+                                </div>
                         </form>
 
                         <div id="orderConfirmation" class="checkout-card order-confirmation" hidden></div>
