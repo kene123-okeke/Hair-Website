@@ -48,9 +48,9 @@ const MOCK_PRODUCTS = [
     page: "hair",
     category: "Hair Extensions",
     brand: "X-pression",
-    title: "X-pression Ultra Braid",
+    title: "X-pression Super Braid",
     price: 5300,
-    image: "../images/hair.avif",
+    image: "../images/x-pression.avif",
     description: "Lightweight braiding hair for box braids, twists, and protective styles.",
     colors: [
       { name: "Black", swatch: "#111111" },
@@ -61,11 +61,11 @@ const MOCK_PRODUCTS = [
   {
     id: "mock-hair-2",
     page: "hair",
-    category: "Wigs",
+    category: "Hair Extensions",
     brand: "Darling",
-    title: "Darling Soft Wave Wig",
-    price: 5300,
-    image: "../images/hair.avif",
+    title: "Darling Boho Braids",
+    price: 6500,
+    image: "../images/darling.avif",
     description: "Natural-looking wave texture with an adjustable inner cap.",
     colors: [
       { name: "Black", swatch: "#111111" },
@@ -75,11 +75,11 @@ const MOCK_PRODUCTS = [
   {
     id: "mock-hair-3",
     page: "hair",
-    category: "Weave-ons",
+    category: "Hair Extensions",
     brand: "Lush",
-    title: "Lush Silky Straight Bundle",
-    price: 3500,
-    image: "../images/hair.avif",
+    title: "Lush Jumbo Braid",
+    price: 5300,
+    image: "../images/lush.avif",
     description: "Smooth, tangle-free weave-on for sleek everyday looks.",
     colors: [
       { name: "Off Black", swatch: "#1f1f1f" },
@@ -92,7 +92,7 @@ const MOCK_PRODUCTS = [
     category: "Foundation",
     brand: "Aviv",
     title: "Aviv Velvet Matte Foundation",
-    price: 7800,
+    price: 2500,
     image: "../images/cosmetics.avif",
     description: "Buildable medium-to-full coverage with a soft natural finish.",
     colors: [
@@ -114,13 +114,13 @@ const MOCK_PRODUCTS = [
     ]
   },
   {
-    id: "mock-hair-1",
+    id: "mock-hair-4",
     page: "hair",
     category: "Hair Extensions",
-    brand: "X-pression",
-    title: "X-pression Ultra Braid",
-    price: 5300,
-    image: "../images/hair.avif",
+    brand: "Lush",
+    title: "Lush Curly Braid",
+    price: 7000,
+    image: "../images/curly-braids.avif",
     description: "Lightweight braiding hair for box braids, twists, and protective styles.",
     colors: [
       { name: "Black", swatch: "#111111" },
@@ -129,28 +129,28 @@ const MOCK_PRODUCTS = [
     ]
   },
   {
-    id: "mock-hair-2",
+    id: "mock-hair-5",
     page: "hair",
     category: "Wigs",
-    brand: "Darling",
-    title: "Darling Soft Wave Wig",
-    price: 5300,
-    image: "../images/hair.avif",
-    description: "Natural-looking wave texture with an adjustable inner cap.",
+    brand: "X",
+    title: "Bone Straight Wig",
+    price: 220000,
+    image: "../images/bone straight.avif",
+    description: "Natural-looking silky straight texture with an adjustable inner cap.",
     colors: [
       { name: "Black", swatch: "#111111" },
       { name: "Auburn", swatch: "#7c2d12" }
     ]
   },
   {
-    id: "mock-hair-3",
+    id: "mock-hair-6",
     page: "hair",
     category: "Weave-ons",
-    brand: "Lush",
-    title: "Lush Silky Straight Bundle",
-    price: 3500,
-    image: "../images/hair.avif",
-    description: "Smooth, tangle-free weave-on for sleek everyday looks.",
+    brand: "Brazilian .IO",
+    title: "Brazilian Weave-on Bundle",
+    price: 30000,
+    image: "../images/weave-on.avif",
+    description: "Smooth, tangle-free weave-on Wavy for sleek everyday looks.",
     colors: [
       { name: "Off Black", swatch: "#1f1f1f" },
       { name: "Chestnut", swatch: "#8b4513" }

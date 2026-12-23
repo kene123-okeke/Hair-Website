@@ -415,6 +415,7 @@ body{
         font-weight: 700;
         border: none;
         background: none;
+        text-shadow: 0 0 5px var(--background);
 }
 
 .detail-img{
