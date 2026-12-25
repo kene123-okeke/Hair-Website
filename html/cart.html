@@ -15,10 +15,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kin & Tee's Gallery</title>
     <link rel="stylesheet" href="../css/base.css">
-    <link id="" rel="stylesheet" href="../css/cart.css">
+    <link id="layout-style" rel="stylesheet" href="../css/index_desktop.css">
+    <link id="cart-layout" rel="stylesheet" href="../css/cart_desktop.css">
 </head>
 <body>
-    <div class="navbar">
+      <header class="navbar">
         <button type="button" onclick="menuToggle()" class="menu" id="menu">
             <span></span>
             <span></span>
@@ -26,50 +27,66 @@
         </button>
         
         <h2><span>Kin & Tee's</span> Gallery</h2>
-        <div class="nav-links" id="navlinks">
-            <a href="index.html">Home</a>
+        <nav class="nav-links" id="navlinks">
+            <div class="links">
+                <a href="index.html">Home</a>
             <a href="hair.html">Hair</a>
             <a href="cosmetics.html">Cosmetics</a>
             <a href="accessories.html">Accessories</a>
             <a href="articles.html">Articles</a>
-            <a href="#">Wishlist</a>
             <input type="text" placeholder="Search...">
             <button id="theme-toggle" aria-label="Toggle dark mode">&#9728;</button>
-
-        </div>
-        <a href="cart.html" class="cart">Cart</a>
-
-        
-    </div>
-    
-    <div class="container">
-        <span class="links">
-            <a href="index.html">Home</a>/<a href="cart.html">Cart</a>
-        </span>
-        
-        <h2 class="title">Your cart <span id="cartNumber">(0)</span>
-        </h2>
-        
-        <div class="delivery-note"><p>[free delivery note]</p></div>
-        
-        <div class="cart-addition">
-            <div class="cart-items">
-                <div class="starter">
-                    <span class="cart-img"><img src=""></span>
-                    <span class="cart-details">
-                    <h4 class="product-name"></h4>
-                    <p class="product-options"></p>
-                    
-                    <button type="button" class="removebtn">Remove</button>
-                    </span>
-                </div>
-                
-                <span class="price">price</span>
             </div>
             
+            <div class="bottom-writeup">
+                <h4>
+                    <span>
+                        Kin & Tee's
+                    </span> Gallery
+                </h4>
+                <p>
+                    Quality First...
+                </p>
+            </div>
+        </nav>
+        <div class="cart-div">
+            <a href="cart.html" class="cart">Cart</a>
         </div>
+
         
-        <div class="back-to-shop"><a href="hair.html">continue shopping</a>
+    </header>
+    
+    <main class="container">
+        <div class="header-links">
+            <span class="links">
+                <a href="index.html">Home</a>/<a href="cart.html">Cart</a>
+            </span>
+            
+            <h2 class="title">Your cart <span id="cartNumber">(0)</span>
+            </h2>
+        </div>
+        <div class="promo-cart">
+            <div class="delivery-note"><p>[free delivery note]</p></div>
+            
+            <div class="cart-addition">
+                <div class="cart-items">
+                    <div class="starter">
+                        <span class="cart-img"><img src=""></span>
+                        <div class="cart-info">
+                            <h2 class="product-name"></h2>
+                            <p class="product-options"></p>
+                            <button type="button" class="removebtn">Remove</button>
+                        </div>
+                    </div>
+                    
+                    <span class="price">price</span>
+                </div>
+                
+            </div>
+        
+        
+            <div class="back-to-shop"><a href="hair.html">continue shopping</a>
+            </div>
         </div>
         
         <div class="ads">
@@ -109,25 +126,26 @@
         
         
 
-    <div class="bottom-checkout">
-        <span>
-            <strong>subtotal</strong>
-            <strong id="subtotal">0</strong>
-        </span>
-        <span>
-            <span>Delivery</span>
-            <span id="deliveryFee"></span>
-        </span>
-        <span>
-            <strong>total</strong>
-            <strong id="cartTotal">0</strong>
-        </span>
-        <span>
-            <button type="button" id="checkoutBtn">
-            proceed to checkout
-            </button>
-        </span>
-    </div>
+        <div class="bottom-checkout">
+            <span>
+                <strong>subtotal</strong>
+                <strong id="subtotal">0</strong>
+            </span>
+            <span>
+                <span>Delivery</span>
+                <span id="deliveryFee"></span>
+            </span>
+            <span>
+                <strong>total</strong>
+                <strong id="cartTotal">0</strong>
+            </span>
+            <span>
+                <button type="button" id="checkoutBtn">
+                proceed to checkout
+                </button>
+            </span>
+        </div>
+    </main>
     
         <div class="overlay panel" id="overlay" onclick="menuToggle()"></div>
         

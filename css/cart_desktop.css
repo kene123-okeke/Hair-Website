@@ -1,0 +1,121 @@
+main{
+    padding: 3vh 2vw;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 55dvw 1fr;
+    grid-template-areas:
+    "header header" 
+    "items checkout"
+    "ads ads";
+    column-gap: 40px;
+}
+
+.header-links{
+    grid-area: header;
+}
+.links{
+        color: var(--text);
+        margin-bottom: 5px;
+}
+
+
+.links a{
+        color: var(--text);
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 400;
+        font-family: var(--text-font);
+}
+
+.top-title{
+    display: flex;
+    justify-content: space-between;
+}
+.title{
+        font-family: var(--head-font);
+        font-weight: 600;
+        font-size: 1.7rem;
+        color: var(--topic);
+        margin: 0 5px 10px 0;
+}
+
+.promo-cart{
+    grid-area: items;
+}
+
+.delivery-note{
+        padding: 10px 15px;
+        background-color: var(--promo);
+        border-radius: 10px;
+        color: var(--error);
+        text-transform: uppercase;
+        margin-bottom: 20px;
+}
+
+.cart-addition{
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 25px;
+}
+
+.cart-items{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        background-color: var(--tint);
+        padding: 5px 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+}
+
+.cart-items .starter{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: start;
+        gap: 10px;
+        margin: 5px 0;
+}
+
+.cart-img{
+        background-color: var(--accent);
+        width: 90px;
+        height: 90px;
+        border-radius: 5px;
+}
+
+.cart-info{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-evenly;
+}
+
+.product-name{
+    margin: 0;
+    font-family: var(--head-font);
+    color: var(--item-name);
+}
+.product-options{
+        font-family: var(--text-font);
+        color: var(--body-text);
+}
+.removebtn{
+        background: none;
+        border: none;
+        font-weight: 500;
+        font-size: 1rem;
+        font-family: var(--text-font);
+        color:var(--hover);
+}
+
+.ads{
+    grid-area: ads;
+}
+
+.bottom-checkout{
+    grid-area: checkout;
+}

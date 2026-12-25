@@ -337,6 +337,36 @@ body{
         grid-gap: 15px
 }
 
+.items{
+        height: 200px;
+        display:grid;
+        grid-template-rows: repeat(3, 1fr);
+        box-shadow: 0 0 5px var(--shadow);
+        border-radius: 10px;
+}
+
+.images{
+        grid-row: span 2;
+        background: var(--primary);
+        border-radius: 10px 10px 0 0;
+}
+
+.details{
+        grid-row: span 1;
+        background:var(--cards);
+        border-radius: 0 0 10px 10px;
+        padding: 10px ;
+        display:flex;
+        flex-direction: column;
+}
+
+.details h4{
+        font-family: var(--head-font);
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color:var(--item-name);
+}
 
 .promo{
         display: flex;

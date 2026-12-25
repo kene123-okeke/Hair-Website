@@ -1,6 +1,6 @@
 const layoutStyle = document.getElementById("layout-style");
 const checkoutLayoutStyle = document.getElementById("checkout-style");
-const desktopQuery = window.matchMedia("(min-width:500px)");
+const desktopQuery = window.matchMedia("(min-width:756px)");
 
 function applyLayoutStylesheet(e){
     if (!layoutStyle) return;

@@ -1,3 +1,23 @@
+const layout = document.getElementById("layout-style");
+const cartLayoutStyle = document.getElementById("cart-layout");
+// const desktopQuery = window.matchMedia("(min-width:756px)");
+
+function applyLayoutStylesheet(e){
+    if (!layout) return;
+    layout.href = e.matches ? "../css/index_desktop.css" : "../css/index.css";
+  if (!cartLayoutStyle) return;
+  cartLayoutStyle.href = e.matches ? "../css/cart_desktop.css" : "../css/cart.css";
+
+  if (e.matches) {
+    // Desktop layout adjustments
+    document.getElementById("navlinks").classList.remove("open");
+    document.getElementById("overlay").classList.remove("panel");
+  }
+}
+
+applyLayoutStylesheet(desktopQuery);
+desktopQuery.addEventListener("change", applyLayoutStylesheet);
+
 const CART_STORAGE_KEY = "kinAndTeesCart";
 const STANDARD_DELIVERY_FEE = 2500;
 const FREE_DELIVERY_THRESHOLD = 150000;
@@ -14,6 +34,7 @@ const totalEl =
   document.getElementById("cartTotal") ||
   document.querySelector("[data-cart-total]");
 const deliveryNoteEl = document.querySelector(".delivery-note");
+
 
 function formatNaira(amount) {
   return "₦" + (Number(amount) || 0).toLocaleString();
@@ -140,8 +161,8 @@ function renderCart() {
               <img src="${item.image}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:5px;">
             </span>
             <div class="cart-info">
-              <h4 class="product-name">${item.title}</h4>
-              <p class="product-options">${colorText} &bull; Qty: ${qty}</p>
+              <h2 class="product-name">${item.title}</h2>
+              <p class="product-options">${colorText} &bull; Quantity: ${qty}</p>
               <span class="price">${formatNaira(lineTotal)}</span>
             </div>
           </div>
