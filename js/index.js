@@ -11,7 +11,14 @@ function menuToggle() {
 
 }
 
+const pageBtn = document.querySelectorAll(".links .current-links");
+pageBtn.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    pageBtn.forEach((b) => b.classList.remove("page-active"));
+    btn.classList.add("page-active");
 
+});
+});
 
 // 2. Dark/Light Theme Toggle with Safety Checks
 const toggleBtn = document.getElementById("theme-toggle");
