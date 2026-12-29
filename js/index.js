@@ -1,28 +1,3 @@
-const layoutStyle = document.getElementById("layout-style");
-const desktopQuery = window.matchMedia("(min-width:700px)");
-
-function resetMobileMenu() {
-  const navLinks = document.getElementById("navlinks");
-  const overLay = document.getElementById("overlay");
-  if (navLinks) navLinks.classList.remove("open");
-  if (overLay) overLay.classList.add("panel");
-}
-
-function applyLayoutStylesheet(e){
-  if (!layoutStyle) return;
-  layoutStyle.href = e.matches ? "../css/index_desktop.css" : "../css/index.css";
-
-  resetMobileMenu();
-}
-
-applyLayoutStylesheet(desktopQuery);
-desktopQuery.addEventListener("change", applyLayoutStylesheet);
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth <= 700){
-    resetMobileMenu();
-  }
-})
 
 
 function menuToggle() {

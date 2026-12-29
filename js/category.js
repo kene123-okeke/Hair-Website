@@ -22,25 +22,6 @@ const db = getFirestore(app);
 const USE_MOCK_DATA = true; // Set to false once Firebase is connected
 const CART_STORAGE_KEY = "kinAndTeesCart";
 
-const layoutStyle = document.getElementById("layout-style");
-const categoryLayoutStyle = document.getElementById("category-style");
-const desktopQuery = window.matchMedia("(min-width:756px)");
-
-function applyLayoutStylesheet(e){
-    if (!layoutStyle) return;
-    layoutStyle.href = e.matches ? "../css/index_desktop.css" : "../css/index.css";
-  if (!categoryLayoutStyle) return;
-  categoryLayoutStyle.href = e.matches ? "../css/category_desktop.css" : "../css/category.css";
-
-  if (e.matches) {
-    // Desktop layout adjustments
-    document.getElementById("navlinks").classList.remove("open");
-    document.getElementById("overlay").classList.remove("panel");
-  }
-}
-
-applyLayoutStylesheet(desktopQuery);
-desktopQuery.addEventListener("change", applyLayoutStylesheet);
 
 const MOCK_PRODUCTS = [
   {
@@ -156,6 +137,180 @@ const MOCK_PRODUCTS = [
       { name: "Chestnut", swatch: "#8b4513" }
     ]
   },
+  // ==================== HAIR CATEGORY ====================
+  {
+    id: "mock-hair-7",
+    page: "hair",
+    category: "Hair Extensions",
+    brand: "X-pression",
+    title: "X-pression Rich Braid",
+    price: 3700,
+    image: "../images/rich.avif",
+    description: "Lightweight braiding hair for box braids, twists, and protective styles.",
+    colors: [
+      { name: "Black", swatch: "#111111" },
+      { name: "Brown", swatch: "#6b3e26" },
+      { name: "Red", swatch: "#b91c1c" }
+    ]
+  },
+  {
+    id: "mock-hair-8",
+    page: "hair",
+    category: "Wigs",
+    brand: "Aviv",
+    title: "Bone Straight Lace Wig",
+    price: 185000,
+    image: "../images/wig.avif",
+    description: "100% human hair bone straight wig, pre-plucked lace frontal with natural sheen.",
+    colors: [
+      { name: "Natural Black", swatch: "#1b1b1b" },
+      { name: "Dark Auburn", swatch: "#4a2312" },
+      { name: "Burgundy", swatch: "#58181f" }
+    ]
+  },
+  {
+    id: "mock-hair-9",
+    page: "hair",
+    category: "Weave-ons",
+    brand: "Darling",
+    title: "Deep Wave Bundle Pack",
+    price: 42000,
+    image: "../images/bundle.avif",
+    description: "Full volume deep wave bundles with tight, bouncy curls and tangle-free texture.",
+    colors: [
+      { name: "Natural Black", swatch: "#141414" },
+      { name: "Chocolate Brown", swatch: "#482c1e" }
+    ]
+  },
+
+  // ==================== ARTICLES / SALON TOOLS CATEGORY ====================
+  {
+    id: "mock-article-2",
+    page: "articles",
+    category: "Dryers",
+    brand: "Sonar",
+    title: "Sonar Hair Dryer 5-in-1",
+    price: 18500,
+    image: "../images/dryer.avif",
+    description: "High-power salon hairdryer with diffuser, concentrator nozzle, and comb attachments.",
+    colors: [
+      { name: "Matte Black", swatch: "#1a1a1a" }
+    ]
+  },
+  {
+    id: "mock-article-3",
+    page: "articles",
+    category: "Stands",
+    brand: "Sonar",
+    title: "Adjustable Hairdryer Stand",
+    price: 12000,
+    image: "../images/stand.avif",
+    description: "Heavy-duty tripod stand with adjustable height and flexible holder neck.",
+    colors: [
+      { name: "Black", swatch: "#1c1c1c" }
+    ]
+  },
+  {
+    id: "mock-article-4",
+    page: "articles",
+    category: "Stretchers",
+    brand: "Attachment",
+    title: "Pro Hair Extension Stretcher",
+    price: 15500,
+    image: "../images/stretcher.avif",
+    description: "Stainless steel multi-peg prep rack for braiding hair extensions and bundle sorting.",
+    colors: [
+      { name: "Silver Stainless", swatch: "#b0b3b8" }
+    ]
+  },
+
+  // ==================== COSMETICS CATEGORY ====================
+  {
+    id: "mock-cosmetic-2",
+    page: "cosmetics",
+    category: "Foundation",
+    brand: "Aviv",
+    title: "Aviv Velvet Matte Foundation",
+    price: 9500,
+    image: "../images/foundation.avif",
+    description: "24-hour full coverage liquid foundation with a flawless matte finish.",
+    colors: [
+      { name: "Warm Almond", swatch: "#d29054" },
+      { name: "Deep Chestnut", swatch: "#7b4122" },
+      { name: "Mocha", swatch: "#5a2d18" }
+    ]
+  },
+  {
+    id: "mock-cosmetic-3",
+    page: "cosmetics",
+    category: "Hair Gel",
+    brand: "Kaima",
+    title: "Extra Hold Edge Control Gel",
+    price: 3200,
+    image: "../images/gel.avif",
+    description: "Maximum hold smoothing edge gel infused with argan oil for sleek styling.",
+    colors: [
+      { name: "Clear", swatch: "#f3f4f6" }
+    ]
+  },
+  {
+    id: "mock-cosmetic-4",
+    page: "cosmetics",
+    category: "Relaxers",
+    brand: "Olive",
+    title: "Olive Oil No-Lye Relaxer Kit",
+    price: 4800,
+    image: "../images/relaxer.avif",
+    description: "Gentle straightening relaxer system fortified with nourishing olive oil.",
+    colors: [
+      { name: "Standard Kit", swatch: "#e2e8f0" }
+    ]
+  },
+
+  // ==================== ACCESSORIES CATEGORY ====================
+  {
+    id: "mock-accessory-1",
+    page: "accessories",
+    category: "Combs",
+    brand: "Attachment",
+    title: "Anti-Static Styling Comb Set",
+    price: 2500,
+    image: "../images/combs.avif",
+    description: "Premium tortoiseshell and wooden comb kit including detangler, tail comb, and cutting comb.",
+    colors: [
+      { name: "Tortoiseshell", swatch: "#422818" },
+      { name: "Natural Wood", swatch: "#855838" }
+    ]
+  },
+  {
+    id: "mock-article-5",
+    page: "articles",
+    category: "Curler",
+    brand: "Sonar",
+    title: "Ceramic Barrel Hair Curler",
+    price: 14000,
+    image: "../images/curler.avif",
+    description: "Professional ceramic tourmaline curling iron with temperature control.",
+    colors: [
+      { name: "Rose Gold", swatch: "#b76e79" },
+      { name: "Matte Black", swatch: "#1d1d1d" }
+    ]
+  },
+  {
+    id: "mock-accessory-2",
+    page: "accessories",
+    category: "Clips",
+    brand: "Attachment",
+    title: "Pro Hair Clips & Claw Set",
+    price: 3800,
+    image: "../images/clips.avif",
+    description: "Durable salon styling clips and tortoiseshell jaw claw clips for sectioning.",
+    colors: [
+      { name: "Assorted Pastels", swatch: "#dcd1b4" },
+      { name: "Tortoise & Gold", swatch: "#6b4423" }
+    ]
+  }
+
 ];
 
 const detailCard = document.getElementById("detailcard");
